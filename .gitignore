@@ -1,0 +1,6 @@
+node_modules/
+t*.mjs
+crop_*.png
+dbg*.png
+head_part.html
+part*.js
