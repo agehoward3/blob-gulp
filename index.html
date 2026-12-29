@@ -455,7 +455,7 @@ function eat(o, kind) {
   blob.wobble = Math.max(blob.wobble, big ? 1 : 0.45);
   G.gulps.push({ x: o.x, y: o.y, r: o.r, kind, color: o.color, a: o.a || 0, t: 0, dur: 0.28 + Math.min(0.25, o.r / 300), shape: o.shape, ang0: Math.atan2(o.y - blob.y, o.x - blob.x), d0: Math.hypot(o.x - blob.x, o.y - blob.y), w: o.w, h: o.h, sign: o.sign });
   burst(o.x, o.y, o.color || NEON.magenta, big ? 14 : 6, 120 + o.r * 2, 3 + o.r * 0.08);
-  if (G.streak >= 3 && G.streak % 1 === 0) floater(blob.x + rand(-10, 10), blob.y - blob.r - 10, 'x' + G.streak, NEON.yellow, 18 + Math.min(12, G.streak));
+  if (G.streak >= 3 && G.streak % 1 === 0) floater(blob.x + blob.r * 0.9 + rand(-6, 6), blob.y - blob.r * 0.9 - 10 - (G.streak % 3) * 14, 'x' + G.streak, NEON.yellow, 18 + Math.min(12, G.streak));
   maybeLine(kind, blob.x, blob.y - blob.r - 30);
   checkTier();
 }
